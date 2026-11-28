@@ -1,0 +1,211 @@
+/* Basic Settings */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f6fc;
+    color: #222;
+}
+
+/* Main Section */
+.pricing-section {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.pricing-section h1 {
+    font-size: 36px;
+    color: #172554;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    color: #64748b;
+    font-size: 16px;
+    margin-bottom: 30px;
+}
+
+/* Monthly Yearly Buttons */
+.billing-toggle {
+    display: inline-flex;
+    background: #e2e8f0;
+    padding: 5px;
+    border-radius: 30px;
+    margin-bottom: 45px;
+}
+
+.billing-toggle button {
+    border: none;
+    background: transparent;
+    padding: 12px 25px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 15px;
+    color: #334155;
+    transition: 0.3s;
+}
+
+.billing-toggle button.active {
+    background: #2563eb;
+    color: white;
+}
+
+/* Pricing Cards Layout */
+.pricing-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+/* Individual Card */
+.card {
+    background: white;
+    padding: 35px 25px;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.07);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Hover Effect */
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+}
+
+/* Popular Card */
+.popular {
+    border: 2px solid #2563eb;
+    transform: scale(1.03);
+}
+
+/* Plan Heading */
+.card h2 {
+    font-size: 25px;
+    color: #172554;
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+/* Price */
+.price {
+    font-size: 42px;
+    color: #2563eb;
+    margin-bottom: 5px;
+}
+
+.price::before {
+    content: "₹";
+    font-size: 25px;
+}
+
+.unit {
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* Features */
+.card ul {
+    list-style: none;
+    margin: 30px 0;
+    text-align: left;
+}
+
+.card ul li {
+    padding: 12px 0;
+    border-bottom: 1px solid #e2e8f0;
+    color: #475569;
+}
+
+.card ul li::before {
+    content: "✓ ";
+    color: #16a34a;
+    font-weight: bold;
+}
+
+/* Buttons */
+.plan-btn {
+    width: 100%;
+    padding: 14px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.plan-btn:hover {
+    background: #1d4ed8;
+}
+
+/* Badge Ribbon */
+.ribbon {
+    position: absolute;
+    top: 15px;
+    right: -32px;
+    background: #2563eb;
+    color: white;
+    padding: 7px 35px;
+    font-size: 12px;
+    transform: rotate(35deg);
+}
+
+.ribbon.best {
+    background: #16a34a;
+}
+
+/* Mobile Responsive Design */
+@media (max-width: 800px) {
+
+    .pricing-container {
+        grid-template-columns: 1fr;
+        max-width: 400px;
+    }
+
+    .popular {
+        transform: none;
+    }
+
+    .pricing-section h1 {
+        font-size: 28px;
+    }
+}
+
+/* Small Screen */
+@media (max-width: 400px) {
+
+    .pricing-section {
+        padding: 40px 12px;
+    }
+
+    .card {
+        padding: 30px 20px;
+    }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+
+    .card,
+    .billing-toggle button,
+    .plan-btn {
+        transition: none;
+    }
+
+    .card:hover {
+        transform: none;
+    }
+}
